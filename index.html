@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor para Ti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #5a3921;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(231, 108, 58, 0.2);
+            overflow: hidden;
+            border: 12px solid #ff9966;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .letter-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 25px;
+            background-color: #fffaf5;
+            border-radius: 15px;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.1);
+        }
+        
+        .wheel-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 25px;
+            margin: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .hugs-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .hug {
+            background-color: #ffccbc;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #bf360c;
+            box-shadow: 0 4px 8px rgba(255, 112, 67, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .hug:nth-child(2n) {
+            animation-delay: 0.5s;
+            background-color: #ffab91;
+        }
+        
+        .hug:nth-child(3n) {
+            animation-delay: 1s;
+            background-color: #ff8a65;
+        }
+        
+        .letter-text {
+            line-height: 1.8;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .heart {
+            color: #ff5e62;
+            margin: 0 5px;
+        }
+        
+        .gif-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .gif {
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            border: 5px solid #ffccbc;
+        }
+        
+        /* Estilos para la ruleta */
+        .wheel-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 20px auto;
+        }
+        
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #ff9966;
+            background-color: #fff;
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.21, 0.99);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .wheel-item {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            transform-origin: bottom right;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding-left: 20%;
+            font-size: 1.1rem;
+        }
+        
+        .spin-button {
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 25px;
+            font-weight: bold;
+            box-shadow: 0 7px 15px rgba(255, 94, 98, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .spin-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 94, 98, 0.5);
+        }
+        
+        .spin-button:active {
+            transform: translateY(1px);
+        }
+        
+        .pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            z-index: 10;
+            color: #ff5e62;
+            font-size: 40px;
+            filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.3));
+        }
+        
+        .result {
+            margin-top: 25px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ff5e62;
+            text-align: center;
+            min-height: 40px;
+            padding: 10px;
+            background-color: #ffebee;
+            border-radius: 15px;
+            width: 100%;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .instructions {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #795548;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #ffccbc;
+            color: #5d4037;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-top: 5px dashed #ff8a65;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ff5e62;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .wheel-container {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Para la Persona más Especial <i class="fas fa-heart"></i></h1>
+            <p class="subtitle">Una carta llena de amor, gatitos y sorpresas para alegrar tu día</p>
+        </div>
+        
+        <div class="content">
+            <div class="letter-section">
+                <h2><i class="fas fa-envelope-open-text"></i> Soy yooooooo, jajsjs</h2>
+                <div class="letter-text">
+                    <p>Hola mi cielooooo❤️,</p>
+                    <p>Es que queria decir que en estos dias de lluviaaaa, que son tan frios no olvides abrigarte.</p>
+                    <p> Un dia estaremos juntitooooos en estas lluvias y no abrigamos con un chocolate calentitooooo, hasta podemos hacer un pasteeeeel </p>
+                </div>
+                
+                <div class="hugs-container">
+                    <div class="hug">🤗 ABRAZOTE</div>
+                    <div class="hug">🫂 ABRAZITO</div>
+                    <div class="hug">🤗 ABRAZO FUERTE</div>
+                    <div class="hug">🫂 ABRAZO CALENTITO</div>
+                    <div class="hug">🤗 ABRAZO ETERNO</div>
+                    <div class="hug">🫂 ABRAZO DE OSITO</div>
+                </div>
+                
+                <div class="gif-container">
+                    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Gatito jugando" class="gif">
+                    <img src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif" alt="Gatito tierno" class="gif">
+                    <img src="https://media.giphy.com/media/5tmRHwTlHAA9WkVxTU/giphy.gif" alt="Gatito abrazando" class="gif">
+                </div>
+            </div>
+            
+            <div class="wheel-section">
+                <h2><i class="fas fa-gift"></i> Ruleta de Premios</h2>
+                <p style="text-align: center; margin-bottom: 15px;">¡Gira la ruleta para ganar un premio especial!</p>
+                
+                <div class="wheel-container">
+                    <div class="pointer">
+                        <i class="fas fa-caret-down"></i>
+                    </div>
+                    <canvas id="wheel" class="wheel" width="280" height="280"></canvas>
+                </div>
+                
+                <button id="spin-button" class="spin-button">
+                    <i class="fas fa-redo-alt"></i> GIRAR LA RULETA
+                </button>
+                
+                <div id="result" class="result">
+                    ¡Gira la ruleta para ver tu premio!
+                </div>
+                
+                <p class="instructions"><i class="fas fa-info-circle"></i> Cuando ganes, toma captura y me la envías para reclamar tu premio</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Hecho con <i class="fas fa-heart heart"></i> para calentar tu día</p>
+            <div class="signature">Para mi hermosa</div>
+        </div>
+    </div>
+
+    <script>
+        // Configuración de la ruleta
+        const options = [
+            "ABRACITO", "BESOOO", "HELADOO", 
+            "CHOCOLATE", "PAPAS", "HAMBURGUESAAA"
+        ];
+        
+        const colors = [
+            "#FF9966", "#FF5E62", "#36D1DC", 
+            "#FF9966", "#FF5E62", "#36D1DC"
+        ];
+        
+        const wheel = document.getElementById('wheel');
+        const spinButton = document.getElementById('spin-button');
+        const resultElement = document.getElementById('result');
+        const ctx = wheel.getContext('2d');
+        const centerX = wheel.width / 2;
+        const centerY = wheel.height / 2;
+        const radius = Math.min(centerX, centerY) - 10;
+        let currentRotation = 0;
+        let isSpinning = false;
+        
+        // Dibujar la ruleta
+        function drawWheel() {
+            // Limpiar el canvas
+            ctx.clearRect(0, 0, wheel.width, wheel.height);
+            
+            const sliceAngle = (2 * Math.PI) / options.length;
+            
+            // Dibujar cada segmento
+            for (let i = 0; i < options.length; i++) {
+                const startAngle = i * sliceAngle + currentRotation;
+                const endAngle = startAngle + sliceAngle;
+                
+                // Dibujar el segmento
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                ctx.closePath();
+                
+                ctx.fillStyle = colors[i];
+                ctx.fill();
+                ctx.strokeStyle = "#FFF";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Dibujar el texto
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(startAngle + sliceAngle / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#FFF";
+                ctx.font = "bold 16px Arial";
+                ctx.fillText(options[i], radius - 20, 5);
+                ctx.restore();
+            }
+            
+            // Dibujar el centro
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 15, 0, 2 * Math.PI);
+            ctx.fillStyle = "#FFF";
+            ctx.fill();
+            ctx.strokeStyle = "#FF5E62";
+            ctx.lineWidth = 4;
+            ctx.stroke();
+        }
+        
+        // Girar la ruleta
+        function spinWheel() {
+            if (isSpinning) return;
+            
+            isSpinning = true;
+            spinButton.disabled = true;
+            resultElement.textContent = "Girando...";
+            
+            // Calcular una rotación aleatoria
+            const spins = 5 + Math.random() * 3; // Entre 5 y 8 vueltas completas
+            const randomSlice = Math.floor(Math.random() * options.length);
+            const targetRotation = spins * 2 * Math.PI + (randomSlice * (2 * Math.PI / options.length));
+            
+            // Animación
+            const startRotation = currentRotation;
+            const rotationDiff = targetRotation - startRotation;
+            const startTime = Date.now();
+            const duration = 4000; // 4 segundos
+            
+            function animate() {
+                const now = Date.now();
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Función de easing para un movimiento más natural
+                const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+                currentRotation = startRotation + (rotationDiff * easeOut(progress));
+                
+                drawWheel();
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    // La ruleta ha terminado de girar
+                    isSpinning = false;
+                    spinButton.disabled = false;
+                    
+                    // Determinar el premio ganado
+                    const normalizedRotation = ((currentRotation % (2 * Math.PI)) + (2 * Math.PI)) % (2 * Math.PI);
+                    const sliceSize = (2 * Math.PI) / options.length;
+                    let winningIndex = Math.floor(((2 * Math.PI) - normalizedRotation) / sliceSize) % options.length;
+                    
+                    // Ajustar el índice debido a la dirección de rotación
+                    winningIndex = (options.length - winningIndex) % options.length;
+                    
+                    // Mostrar el resultado
+                    const prize = options[winningIndex];
+                    resultElement.textContent = `¡GANASTE: ${prize}! 🎉`;
+                    
+                    // Mostrar notificación de captura
+                    setTimeout(() => {
+                        alert("¡TOMA CAPTURA DE PANTALLA Y ENVÍAMELA PARA RECLAMAR TU PREMIO, cariñoooo! 📸");
+                    }, 500);
+                }
+            }
+            
+            requestAnimationFrame(animate);
+        }
+        
+        // Evento para girar la ruleta
+        spinButton.addEventListener('click', spinWheel);
+        
+        // Dibujar la ruleta inicial
+        drawWheel();
+    </script>
+</body>
+</html>
